@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10283b"><meta name="description" content="VIET DRIVER AI - Trợ lý thông minh dành cho bác tài Việt Nam">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><title>VIET DRIVER AI</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">VD</div><div><strong>VIET DRIVER AI</strong><small>Trợ lý thông minh của bác tài</small></div></div>
+  <button class="icon-btn" id="installBtn" hidden aria-label="Cài ứng dụng">＋</button>
+</header>
+<main class="app">
+  <section class="welcome"><div><span class="eyebrow">BẢNG ĐIỀU KHIỂN</span><h1>Chào bác tài! 👋</h1><p>Quản lý chuyến đi, thu chi và phương tiện ở một nơi.</p></div><div class="status-pill"><i></i> Dữ liệu trên thiết bị</div></section>
+  <nav class="tabs" aria-label="Điều hướng">
+    <button class="tab active" data-page="home">Tổng quan</button><button class="tab" data-page="finance">Thu chi</button><button class="tab" data-page="vehicles">Xe của tôi</button><button class="tab" data-page="assistant">Trợ lý AI</button>
+  </nav>
+  <section class="page active" id="page-home">
+    <div class="stats">
+      <article class="stat"><span>Doanh thu</span><strong id="incomeTotal">0đ</strong><small>Đã ghi nhận</small></article>
+      <article class="stat"><span>Chi phí</span><strong id="expenseTotal">0đ</strong><small>Đã ghi nhận</small></article>
+      <article class="stat highlight"><span>Lợi nhuận tạm tính</span><strong id="profitTotal">0đ</strong><small>Doanh thu trừ chi phí</small></article>
+    </div>
+    <div class="section-head"><div><span class="eyebrow">HOẠT ĐỘNG</span><h2>Giao dịch gần đây</h2></div><button class="text-btn" data-go="finance">Xem tất cả →</button></div>
+    <div id="recentList" class="list-card empty">Chưa có giao dịch. Hãy thêm khoản thu hoặc chi đầu tiên.</div>
+    <div class="section-head"><div><span class="eyebrow">PHƯƠNG TIỆN</span><h2>Xe của tôi</h2></div><button class="text-btn" data-go="vehicles">Quản lý →</button></div>
+    <div id="homeVehicles" class="list-card empty">Chưa thêm phương tiện.</div>
+    <div class="tip"><span>💡</span><div><b>Mẹo cho bác tài</b><p>Ghi lại cả khoản chi nhỏ để biết chính xác mỗi chuyến xe lời hay lỗ.</p></div></div>
+  </section>
+  <section class="page" id="page-finance">
+    <div class="section-head"><div><span class="eyebrow">SỔ THU CHI</span><h2>Quản lý tài chính</h2></div></div>
+    <form id="txForm" class="form-card">
+      <h3>Thêm giao dịch</h3>
+      <div class="segmented"><label><input type="radio" name="kind" value="income" checked><span>＋ Khoản thu</span></label><label><input type="radio" name="kind" value="expense"><span>－ Khoản chi</span></label></div>
+      <label>Số tiền (VNĐ)<input id="txAmount" type="number" min="1" step="1000" inputmode="numeric" placeholder="Ví dụ: 1500000" required></label>
+      <label>Nội dung<input id="txNote" maxlength="100" placeholder="Ví dụ: Tiền chuyến xe / tiền dầu" required></label>
+      <label>Ngày<input id="txDate" type="date" required></label>
+      <button class="primary" type="submit">Lưu giao dịch</button>
+    </form>
+    <div class="section-head"><h2>Lịch sử giao dịch</h2><button id="exportBtn" class="text-btn">Xuất CSV ↓</button></div>
+    <div id="txList" class="list-card empty">Chưa có giao dịch.</div>
+  </section>
+  <section class="page" id="page-vehicles">
+    <div class="section-head"><div><span class="eyebrow">HỒ SƠ PHƯƠNG TIỆN</span><h2>Xe của tôi</h2></div></div>
+    <form id="vehicleForm" class="form-card">
+      <h3>Thêm phương tiện</h3>
+      <label>Loại phương tiện<select id="vehicleType"><option>Xe máy</option><option>Ô tô / Taxi</option><option>Xe tải</option><option>Xe container</option><option>Xe khách</option><option>Xe du lịch</option><option>Khác</option></select></label>
+      <label>Biển số<input id="plate" maxlength="20" placeholder="Ví dụ: 51A-123.45" required></label>
+      <label>Hãng / dòng xe<input id="model" maxlength="60" placeholder="Ví dụ: Toyota Vios"></label>
+      <label>Ngày nhắc bảo dưỡng tiếp theo<input id="serviceDate" type="date"></label>
+      <button class="primary" type="submit">Lưu phương tiện</button>
+    </form>
+    <div id="vehicleList" class="list-card empty">Chưa có phương tiện.</div>
+  </section>
+  <section class="page" id="page-assistant">
+    <div class="assistant-hero"><div class="ai-orb">✦</div><div><span class="eyebrow">AI ASSISTANT · BẢN MVP</span><h2>Trợ lý Bác Tài</h2><p>Hỏi về sổ thu chi, lợi nhuận và cách sử dụng ứng dụng.</p></div></div>
+    <div class="suggestions"><button class="chip" data-prompt="Tháng này tôi thu bao nhiêu, chi bao nhiêu?">Tổng kết thu chi</button><button class="chip" data-prompt="Lợi nhuận hiện tại của tôi là bao nhiêu?">Tính lợi nhuận</button><button class="chip" data-prompt="Tôi cần quản lý xe như thế nào?">Mẹo quản lý xe</button></div>
+    <div class="chat" id="chat"><div class="bubble bot">Xin chào bác tài! Tôi là trợ lý bản MVP. Tôi có thể đọc số liệu đã lưu trên thiết bị và hướng dẫn sử dụng. Tôi chưa kết nối mô hình AI trực tuyến.</div></div>
+    <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Nhập câu hỏi..." maxlength="500" autocomplete="off"><button class="primary" aria-label="Gửi">Gửi</button></form>
+    <p class="disclaimer">Không sử dụng điện thoại khi đang lái xe. Trợ lý này không thay thế tư vấn kỹ thuật, pháp lý hoặc điều hướng giao thông chuyên nghiệp.</p>
+  </section>
+</main>
+<footer>VIET DRIVER AI <span>•</span> MVP 1.0 <span>•</span> Ưu tiên quyền riêng tư</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
